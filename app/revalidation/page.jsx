@@ -60,8 +60,9 @@ async function RandomWikiArticle() {
         next: { revalidate: revalidateTTL, tags: [tagName] }
     });
 
+    if (!randomWiki.ok) return <Card>Article unavailable.</Card>;
     const content = await randomWiki.json();
-    let extract = content.extract;
+    let extract = content.extract || '';
     if (extract.length > maxExtractLength) {
         extract = extract.slice(0, extract.slice(0, maxExtractLength).lastIndexOf(' ')) + ' [...]';
     }
@@ -71,7 +72,7 @@ async function RandomWikiArticle() {
             <h3 className="text-2xl text-neutral-900">{content.title}</h3>
             <div className="text-lg font-bold">{content.description}</div>
             <p className="italic">{extract}</p>
-            <a target="_blank" rel="noopener noreferrer" href={content.content_urls.desktop.page}>
+            <a target="_blank" rel="noopener noreferrer" href={content.content_urls?.desktop?.page || 'https://en.wikipedia.org/'}>
                 From Wikipedia
             </a>
         </Card>
