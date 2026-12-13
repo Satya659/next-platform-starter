@@ -19,6 +19,8 @@ jobs:
       - run: npm install --save-exact next@15.5.29
       - run: npm install --save-dev --save-exact eslint-config-next@15.5.29
       - run: npm uninstall @netlify/blobs
+      - run: npm pkg set 'overrides.postcss=^8.5.23' 'overrides.@typescript-eslint/typescript-estree.minimatch=^11.0.8' 'overrides.tar=^8.0.2'
+      - run: npm install
       - run: npm audit fix
         continue-on-error: true
       - run: npm run lint
