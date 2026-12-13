@@ -1,27 +1,12 @@
 'use server';
-import { getStore } from '@netlify/blobs';
-import { uploadDisabled } from 'utils';
 
-function store() {
-    return getStore({ name: 'shapes', consistency: 'strong' });
+// Fail closed until authenticated, rate-limited Vercel Blob storage is configured.
+export async function uploadShapeAction() {
+    throw new Error('Storage writes are disabled');
 }
-
-// Always be sanitizing data in real sites!
-export async function uploadShapeAction({ parameters }) {
-    if (uploadDisabled) throw new Error('Sorry, uploads are disabled');
-
-    const key = parameters.name;
-    await store().setJSON(key, parameters);
-    console.log('Stored shape with parameters:', parameters, 'to key:', key);
-}
-
 export async function listShapesAction() {
-    const data = await store().list();
-    const keys = data.blobs.map(({ key }) => key);
-    return keys;
+    return [];
 }
-
-export async function getShapeAction({ keyName }) {
-    const data = await store().get(keyName, { type: 'json' });
-    return data;
+export async function getShapeAction() {
+    return null;
 }
