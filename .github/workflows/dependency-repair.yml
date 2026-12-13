@@ -1,6 +1,9 @@
 name: Dependency repair
 on:
   workflow_dispatch:
+  push:
+    branches: [security/hardening-dependencies]
+    paths: ['.github/workflows/dependency-repair.yml']
 permissions:
   contents: write
 jobs:
